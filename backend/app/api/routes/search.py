@@ -9,6 +9,8 @@ from app.api.deps import (
     SessionDep,
     get_current_active_superuser,
 )
+import logging
+logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/search", tags=["search"])
 
