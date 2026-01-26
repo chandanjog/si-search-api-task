@@ -12,12 +12,21 @@ from app.api.deps import (
 
 router = APIRouter(prefix="/search", tags=["search"])
 
-providers = [
-    OpenRouterAgent(),
-    HuggingFaceAgent(),
-]
+def get_providers():
+    providers = []
+    try:
+        providers.append(OpenRouterAgent())
+    except RuntimeError as e:
+        logger.warning("OpenRouterAgent not configured: %s", e)
 
-service = SearchService(providers)
+    try:
+        providers.append(HuggingFaceAgent())
+    except RuntimeError as e:
+        logger.warning("HuggingFaceAgent not configured: %s", e)
+
+    return providers
+
+service = SearchService(get_providers())
 
 class SearchMeta(BaseModel):
     agentsUsed: List[str] = Field(default_factory=list)
